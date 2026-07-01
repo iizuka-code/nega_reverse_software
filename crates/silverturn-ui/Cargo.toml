@@ -1,0 +1,20 @@
+[package]
+name = "silverturn-ui"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+raw = ["silverturn-app/raw"]
+libraw_vendor = ["raw", "silverturn-app/libraw_vendor"]
+
+[[bin]]
+name = "silverturn-ui"
+path = "src/main.rs"
+
+[dependencies]
+silverturn-app = { path = "../silverturn-app" }
+silverturn-core = { path = "../silverturn-core" }
+eframe = { workspace = true }
+egui = { workspace = true }
+rfd = { workspace = true }

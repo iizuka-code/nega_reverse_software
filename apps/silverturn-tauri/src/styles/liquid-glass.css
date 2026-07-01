@@ -1,0 +1,302 @@
+/* =============================================================================
+   SilverTurn — Flat monochrome skin (imported last).
+   Flat solid surfaces, hairline borders, NO gradients, NO backdrop blur.
+   Neutral grays + white/black only; the primary action is inverted monochrome.
+   Tokens are redefined here so components that reference --st-* update for free.
+   ============================================================================= */
+
+/* ---- Tokens : DARK (default) -------------------------------------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --st-bg: #0e0f11;
+  --st-bg-elevated: #161719;
+  --st-surface: #161719;
+  --st-surface-raised: #1c1e21;
+  --st-surface-soft: #212327;
+  --st-surface-hover: #282b30;
+  --st-field: #1a1c1f;
+  --st-border: rgba(255, 255, 255, .09);
+  --st-border-strong: rgba(255, 255, 255, .18);
+  --st-text: #f2f3f5;
+  --st-muted: #9a9ea5;
+  --st-subtle: #6b6f76;
+  --st-accent: #f2f3f5;          /* monochrome highlight = near-white */
+  --st-accent-strong: #ffffff;
+  --st-danger: #e06a6a;
+  --st-warning: #d3a24a;
+  --st-success: #6db48c;
+  /* glass-* kept as token names but now OPAQUE flat surfaces */
+  --st-glass-bg: #161719;
+  --st-glass-bg-strong: #1c1e21;
+  --st-glass-border: rgba(255, 255, 255, .09);
+  --st-glass-highlight: transparent;
+  --st-glass-shadow: 0 10px 30px rgba(0, 0, 0, .38);
+  --st-track: rgba(255, 255, 255, .10);
+  --st-workspace: #141517;
+  --st-shadow: 0 10px 30px rgba(0, 0, 0, .38);
+  --st-liquid-blue: #c9ccd2;
+  --st-radius: 12px;
+  --st-ease: cubic-bezier(.2, .7, .3, 1);
+  --st-ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+/* ---- Tokens : LIGHT ----------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --st-bg: #e9eaee;
+  --st-bg-elevated: #ffffff;
+  --st-surface: #ffffff;
+  --st-surface-raised: #f6f7f9;
+  --st-surface-soft: #f1f2f4;
+  --st-surface-hover: #e8e9ec;
+  --st-field: #ffffff;
+  --st-border: rgba(20, 22, 26, .10);
+  --st-border-strong: rgba(20, 22, 26, .22);
+  --st-text: #16181b;
+  --st-muted: #5e636b;
+  --st-subtle: #9aa0a8;
+  --st-accent: #16181b;          /* monochrome highlight = near-black */
+  --st-accent-strong: #000000;
+  --st-danger: #c2452f;
+  --st-warning: #9a6a12;
+  --st-success: #1f8a5b;
+  --st-glass-bg: #ffffff;
+  --st-glass-bg-strong: #f6f7f9;
+  --st-glass-border: rgba(20, 22, 26, .10);
+  --st-glass-highlight: transparent;
+  --st-glass-shadow: 0 10px 28px rgba(20, 22, 26, .12);
+  --st-track: rgba(20, 22, 26, .12);
+  --st-workspace: #c9cbcf;
+  --st-shadow: 0 10px 28px rgba(20, 22, 26, .12);
+  --st-liquid-blue: #5e636b;
+}
+
+/* ---- Kill glass: solid bg, no blur, no gradient, no orbs ---------------- */
+body {
+  background: var(--st-bg) !important;
+  color: var(--st-text) !important;
+}
+body::before, body::after, #app::before { content: none !important; display: none !important; }
+#app { position: relative; z-index: 1; }
+.app-shell { background: var(--st-bg) !important; background-image: none !important; }
+
+.app-shell__topbar, .app-shell__left, .app-shell__right, .app-shell__filmstrip,
+.panel, .project-panel, .edit-panel, .detail-panel, .export-panel,
+.liquid-btn, .secondary-action, .import-button, .app-shell__zoom,
+.dropdown-menu, .slider-wrapper, .liquid-control, .viscous-thread,
+.app-shell__menu-group:after, .prefs-dialog, .prefs-overlay {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.viscous-thread, .app-shell__menu-group:after { display: none !important; }
+
+/* ---- Flat surfaces ------------------------------------------------------ */
+.app-shell__topbar, .app-shell__left, .app-shell__right, .app-shell__filmstrip,
+.panel, .project-panel, .edit-panel, .detail-panel, .export-panel {
+  background: var(--st-glass-bg) !important;
+  border: 1px solid var(--st-border) !important;
+  box-shadow: none !important;
+  color: var(--st-text);
+  border-radius: 12px !important;
+}
+.app-shell, .panel, .edit-panel, .detail-panel, .export-panel,
+.project-panel, .app-shell__left, .app-shell__right { color: var(--st-text); }
+.muted { color: var(--st-muted) !important; }
+
+/* ---- Menu (top bar) : flat ghost pills ---------------------------------- */
+.liquid-btn {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--st-muted) !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-weight: 500 !important;
+  transition: background .18s var(--st-ease), color .18s var(--st-ease) !important;
+}
+.liquid-btn:hover:not(:disabled),
+.dropdown-wrapper.active .liquid-btn {
+  background: var(--st-surface-soft) !important;
+  color: var(--st-text) !important;
+  box-shadow: none !important;
+}
+
+.dropdown-menu {
+  background: var(--st-glass-bg) !important;
+  border: 1px solid var(--st-border) !important;
+  box-shadow: var(--st-shadow) !important;
+  border-radius: 12px !important;
+}
+.dropdown-item { color: var(--st-text) !important; border-radius: 8px !important; }
+.dropdown-item:hover:not(:disabled) { background: var(--st-surface-soft) !important; color: var(--st-text) !important; }
+
+/* ---- Buttons : flat ----------------------------------------------------- */
+.secondary-action, .import-button, .app-shell__zoom, .region-tools button,
+.detail-panel button, .export-panel button, .edit-panel > button, .wb-sample-button {
+  background: var(--st-surface-soft) !important;
+  border: 1px solid var(--st-border) !important;
+  color: var(--st-text) !important;
+  box-shadow: none !important;
+  border-radius: 9px !important;
+  transition: background .18s var(--st-ease) !important;
+}
+.secondary-action:not(:disabled):hover, .import-button:not(:disabled):hover,
+.app-shell__zoom:hover, .region-tools button:not(:disabled):hover,
+.detail-panel button:not(:disabled):hover, .export-panel button:not(:disabled):hover,
+.edit-panel > button:not(:disabled):hover, .wb-sample-button:not(:disabled):hover {
+  background: var(--st-surface-hover) !important;
+}
+.app-shell__zoom { border-radius: 999px !important; }
+
+/* Primary call-to-action : inverted monochrome, flat */
+.inversion-primary {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  display: grid;
+  gap: 6px;
+}
+.inversion-primary button {
+  background: var(--st-text) !important;
+  color: var(--st-bg) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  min-height: 40px;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.inversion-primary button:not(:disabled):hover { background: var(--st-accent-strong) !important; }
+.inversion-primary button.active {
+  background: var(--st-surface-soft) !important;
+  color: var(--st-text) !important;
+}
+.inversion-primary small { color: var(--st-muted) !important; }
+
+/* ---- Fields : flat ------------------------------------------------------ */
+.edit-panel select, .export-panel select, .detail-panel select,
+.edit-panel input, .export-panel input, .region-grid input, .matrix-grid input,
+.value-input, .liquid-value, .prefs-select {
+  background: var(--st-field) !important;
+  border: 1px solid var(--st-border) !important;
+  color: var(--st-text) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.edit-panel select:focus, .edit-panel input:focus, .value-input:focus, .prefs-select:focus {
+  border-color: var(--st-border-strong) !important;
+  outline: none !important;
+}
+.region-grid input, .matrix-grid input { text-align: center !important; }
+
+/* ---- Region tools as a segmented control -------------------------------- */
+.region-tools {
+  background: var(--st-surface-raised) !important;
+  border: 1px solid var(--st-border) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+.region-tools button {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+}
+.region-tools button:not(:disabled):hover { background: var(--st-surface-soft) !important; }
+.region-tools button.active {
+  background: var(--st-surface-soft) !important;
+  border: 0 !important;
+  color: var(--st-text) !important;
+}
+
+/* ---- Reset / value pieces ---------------------------------------------- */
+.reset-btn, .liquid-reset {
+  background: var(--st-surface-soft) !important;
+  border: 1px solid var(--st-border) !important;
+  color: var(--st-muted) !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
+.reset-btn:hover, .liquid-reset:hover { background: var(--st-surface-hover) !important; color: var(--st-text) !important; }
+
+/* ---- Preview workspace : neutral solid (no gradient) -------------------- */
+.preview-pane, .app-shell__center { background: transparent !important; }
+.preview-pane__frame {
+  background: var(--st-workspace) !important;
+  border: 1px solid var(--st-border) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* ---- Right column : single scroll; panels stack at content height ------- */
+.app-shell__right { overflow: hidden !important; }
+.app-shell__right-stack {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--st-gap, 10px);
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.app-shell__right-stack > .edit-panel,
+.app-shell__right-stack > .detail-panel,
+.app-shell__right-stack > .histogram-panel {
+  height: auto !important;
+  overflow: visible !important;
+  flex: 0 0 auto;
+}
+
+/* ---- Edit panel : golden-ratio rhythm, stacked labels (no overflow) ----- */
+.edit-panel { gap: 21px !important; align-content: start; }
+.edit-panel > header:first-child { font-size: 20px !important; font-weight: 600 !important; letter-spacing: .01em; }
+
+/* group section headers -> small uppercase label + subtle hint */
+.region-control__header, .matrix-control__header {
+  display: flex !important;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.region-control__header span, .matrix-control__header span {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--st-subtle) !important;
+}
+.region-control__header strong, .matrix-control__header strong {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--st-subtle) !important;
+}
+
+/* stack label -> control so dropdowns never overflow the panel */
+.edit-panel .density-control { gap: 12px !important; }
+.edit-panel .density-control label {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px !important;
+}
+.edit-panel .density-control label span { font-size: 12px; color: var(--st-muted); }
+.edit-panel .density-control select { width: 100% !important; height: 34px; }
+
+.edit-panel .region-control, .edit-panel .matrix-control { gap: 10px !important; }
+.edit-panel .region-grid { gap: 8px !important; }
+.edit-panel .region-grid label { gap: 4px !important; font-size: 10.5px !important; color: var(--st-subtle); }
+.edit-panel .region-grid input, .edit-panel .matrix-grid input { height: 32px; }
+.wb-sample-button { min-height: 38px; }
+
+/* ---- Loader captions : flat (both ReferenceLoader3/7) ------------------- */
+.loader-caption {
+  background: var(--st-glass-bg) !important;
+  border: 1px solid var(--st-border) !important;
+  box-shadow: var(--st-shadow) !important;
+  border-radius: 12px !important;
+  color: var(--st-text) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.loader-caption small,
+.loader-caption .notification-desc { color: var(--st-muted) !important; }

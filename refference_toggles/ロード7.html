@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Converging Liquid & Direct Handwritten Check</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #abb4db; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden; 
+  }
+
+  /* 背景の光（オーブ） */
+  .bg-orb {
+    position: absolute;
+    border-radius: 90%;
+    filter: blur(90px);
+    z-index: 0;
+  }
+  .orb-1 { width: 300px; height: 300px; background: #cccccc; top: 15%; left: 25%; }
+  .orb-2 { width: 250px; height: 250px; background: #969696; bottom: 20%; right: 25%; }
+  .orb-3 { width: 150px; height: 150px; background: #9d9d9d; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.3; }
+
+  /* 画面全体のフェードアウト用ラッパー */
+  .fade-wrapper {
+    position: relative;
+    z-index: 10;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+  }
+
+  .loader-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+  }
+
+  /* --- 高アルファ液滴 --- */
+  .ball {
+    position: absolute;
+    border-radius: 100%;
+    background: radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.9) 0%, rgba(210, 219, 227, 0.45) 40%, rgba(46, 73, 83, 0.1) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+      inset 0 -2px 4px rgba(171, 180, 219, 0.7), 
+      0 4px 8px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    z-index: 5;
+  }
+
+  /* --- 完了時の手書きチェック（背景の円を削除） --- */
+  .checkmark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* 常に中央に配置 */
+    transform: translate(-50%, -50%);
+    width: 60px; 
+    height: 60px;
+    z-index: 10;
+    
+    /* SVGを中央に配置するため */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* クリックの邪魔にならないように */
+  }
+
+  /* SVGパス（手書き風の線）の設定 */
+  .checkmark-path {
+    fill: none;
+    stroke: #ffffff; /* ★ 液体の塊の上で目立つように「白」に変更 */
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    /* 線の全長より長い破線間隔を設定し、最初は隠しておく */
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+  }
+
+  /* .active クラスが付いた時にアニメーションを発火 */
+  .checkmark.active .checkmark-path {
+    /* ペンでなぞるような滑らかなモーション */
+    animation: drawCheck 0.5s ease-out forwards;
+  }
+
+  @keyframes drawCheck {
+    0% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<div class="fade-wrapper" id="fade-wrapper">
+  <div class="loader-container" id="loader-container">
+    
+    <div class="checkmark" id="checkmark">
+      <svg width="60" height="60" viewBox="0 0 89 89">
+        <path class="checkmark-path" d="M28 46 l 10 10 l 22 -22" />
+      </svg>
+    </div>
+    
+    </div>
+</div>
+
+<script>
+  // --- 黄金比・サイズ設定 ---
+  const phi = 1.61803398875; 
+  const outerDiameter = 400; 
+  const innerDiameter = outerDiameter / phi; // 約247px
+  const ballDiameter = innerDiameter / Math.pow(phi, 6); // 約13.8px
+
+  const ballCount = 120;        
+  const totalLoadTime = 6000;   // 6秒
+  const intervalTime = 1000;    
+  
+  const minBallTransitionDuration = 500;  
+  const maxBallTransitionDuration = 1500; 
+  const maxBallTransitionDelay = 500;     
+
+  const cx = outerDiameter / 2; 
+  const cy = outerDiameter / 2; 
+  const rOuter = outerDiameter / 2; 
+  const rBall = ballDiameter / 2;   
+
+  // 中央座標
+  const startX = cx - rBall;
+  const startY = cy - rBall;
+
+  const loaderContainer = document.getElementById('loader-container');
+  const fadeWrapper = document.getElementById('fade-wrapper');
+  const balls = [];
+
+  // ロードの進行度(progress)に応じて、玉が動ける「最大半径」がだんだん小さくなる関数
+  function getRandomDynamicPos(progress) {
+    const easeProgress = Math.pow(progress, 1.5);
+    const targetRadius = 35; // 最終的に集まる塊のサイズ
+    
+    const currentMaxR = rOuter - (rOuter - targetRadius) * easeProgress;
+    
+    let r = Math.sqrt(Math.random() * Math.pow(currentMaxR, 2));
+    let theta = Math.random() * 2 * Math.PI;
+    let x = cx + r * Math.cos(theta) - rBall;
+    let y = cy + r * Math.sin(theta) - rBall;
+    
+    return { x, y };
+  }
+
+  // 1. 初期状態：すべてど真ん中に、見えない状態(scale(0))で配置
+  for (let i = 0; i < ballCount; i++) {
+    const ball = document.createElement('div');
+    ball.className = 'ball';
+    ball.style.width = ballDiameter + 'px';
+    ball.style.height = ballDiameter + 'px';
+    
+    ball.style.left = startX + 'px';
+    ball.style.top = startY + 'px';
+    ball.style.transform = 'scale(0)'; 
+
+    loaderContainer.appendChild(ball);
+    balls.push(ball);
+  }
+
+  // 2. イントロ：中央から「しゅぽしゅぽ」と湧き出して散らばる
+  setTimeout(() => {
+    balls.forEach(ball => {
+      const pos = getRandomDynamicPos(0);
+      const duration = 800 + Math.random() * 400; 
+      const delay = Math.random() * 1500; 
+      
+      ball.style.transition = `
+        left ${duration}ms cubic-bezier(0.2, 0.8, 0.2, 1) ${delay}ms, 
+        top ${duration}ms cubic-bezier(0.2, 0.8, 0.2, 1) ${delay}ms,
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms
+      `;
+      
+      ball.style.left = pos.x + 'px';
+      ball.style.top = pos.y + 'px';
+      ball.style.transform = 'scale(1)'; 
+    });
+  }, 100);
+
+  // 3. ロードアニメーション開始
+  setTimeout(() => {
+    let elapsed = 0;
+    let isCompleted = false;
+
+    const timer = setInterval(() => {
+      elapsed += intervalTime;
+      let progressRatio = elapsed / totalLoadTime;
+      
+      // 4. 完了（収束）アクション
+      if (progressRatio >= 1 && !isCompleted) {
+        progressRatio = 1;
+        isCompleted = true;
+        clearInterval(timer);
+        
+        // 進行度1.0の座標（塊）へ、バネのように密集させる
+        balls.forEach(ball => {
+          const pos = getRandomDynamicPos(1);
+          ball.style.transition = 'left 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), top 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+          ball.style.transitionDelay = '0ms'; // 遅延なく一斉に集まる
+          ball.style.left = pos.x + 'px';
+          ball.style.top = pos.y + 'px';
+        });
+
+        // ★密集しきった後（0.8秒後）に、消さずにチェックマークだけ描画
+        setTimeout(() => {
+          
+          // 水滴を消す処理（opacity:0, scale:0）を削除し、塊のまま維持します。
+
+          // SVG手書きアニメーションのトリガー
+          const checkmark = document.getElementById('checkmark');
+          checkmark.classList.add('active'); // これによりSVGのstrokeアニメーションが走る
+
+          // 手書きアニメーションを見せた後、画面全体をフェードアウト
+          setTimeout(() => {
+            fadeWrapper.style.opacity = '0';
+            fadeWrapper.style.transform = 'scale(0.9)'; 
+          }, 1500); 
+
+        }, 800);
+        
+        return; 
+      }
+
+      // ロード中のランダム移動
+      if (!isCompleted) {
+        balls.forEach(ball => {
+          const duration = Math.random() * (maxBallTransitionDuration - minBallTransitionDuration) + minBallTransitionDuration;
+          const delay = Math.random() * maxBallTransitionDelay;
+          
+          ball.style.transition = `left ${duration}ms ease-in-out ${delay}ms, top ${duration}ms ease-in-out ${delay}ms`;
+          
+          let nextPos = getRandomDynamicPos(progressRatio);
+          
+          ball.style.left = nextPos.x + 'px';
+          ball.style.top = nextPos.y + 'px';
+        });
+      }
+
+    }, intervalTime);
+  }, 2800); 
+
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+# deny.toml — cargo-deny configuration for SilverTurn
+# https://embarkstudios.github.io/cargo-deny/
+#
+# Run: cargo deny check
+# Requires: cargo-deny 0.19.x
+
+# -----------------------------------------------------------------------------
+# [graph] — Dependency graph options
+# -----------------------------------------------------------------------------
+[graph]
+# Check all targets (don't filter by platform)
+all-features = false
+no-default-features = false
+# Exclude dev-dependencies from all checks
+exclude-dev = true
+
+# -----------------------------------------------------------------------------
+# [output] — Diagnostic output options
+# -----------------------------------------------------------------------------
+[output]
+feature-depth = 1
+
+# -----------------------------------------------------------------------------
+# [advisories] — Security vulnerability & maintenance checks
+# -----------------------------------------------------------------------------
+[advisories]
+# Use the official RustSec advisory database
+db-urls = ["https://github.com/RustSec/advisory-db"]
+# Warn on yanked crates (deny would be stricter but may break CI on stale lockfiles)
+yanked = "warn"
+# Warn on unmaintained crates used directly in the workspace
+unmaintained = "workspace"
+# Warn on unsound crates used directly in the workspace
+unsound = "workspace"
+# Advisory database considered stale after 90 days
+maximum-db-staleness = "P90D"
+# Warn if an ignored advisory ID is no longer relevant
+unused-ignored-advisory = "warn"
+# Use libgit2/gix for fetching (not the git CLI)
+git-fetch-with-cli = false
+
+# No advisories to ignore at this time
+ignore = []
+
+# -----------------------------------------------------------------------------
+# [licenses] — License allow-list
+# -----------------------------------------------------------------------------
+# cargo-deny 0.14+ uses an allow-list only model: every license not listed
+# in `allow` is automatically denied. GPL / LGPL / AGPL are blocked simply
+# by being absent from this list.
+# -----------------------------------------------------------------------------
+[licenses]
+# Minimum confidence for SPDX license detection (0.0 – 1.0)
+confidence-threshold = 0.8
+# Include build-dependencies in license checks
+include-build = true
+# Exclude dev-dependencies from license checks
+include-dev = false
+
+# Permissive licenses we accept
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+]
+
+# Warn (not error) when an allowed license is not used by any dependency
+unused-allowed-license = "allow"
+
+# Workspace crates use license-file (proprietary), exempt from SPDX check
+[[licenses.exceptions]]
+crate = "silverturn-core"
+allow = ["LicenseRef-Proprietary"]
+
+[[licenses.exceptions]]
+crate = "silverturn-cli"
+allow = ["LicenseRef-Proprietary"]
+
+# Ring uses a custom license text; clarify so cargo-deny can match it.
+# Uncomment if/when ring is added as a dependency.
+# [[licenses.clarify]]
+# crate = "ring"
+# expression = "MIT AND ISC AND OpenSSL"
+# license-files = [{ path = "LICENSE", hash = 0xbd0eed23 }]
+
+# -----------------------------------------------------------------------------
+# [bans] — Crate ban / duplicate detection
+# -----------------------------------------------------------------------------
+[bans]
+# Warn when the same crate appears in multiple versions
+multiple-versions = "warn"
+# Warn on wildcard version requirements (e.g. `*`)
+wildcards = "deny"
+# Highlight the simplest dependency path to duplicated crates
+highlight = "simplest-path"
+# Allow path/git deps in private (unpublished) workspace crates to use wildcards
+allow-wildcard-paths = true
+# No workspace-specific overrides needed yet
+workspace-default-features = "allow"
+external-default-features = "allow"
+
+# Crates explicitly allowed (empty = no restriction beyond deny list)
+allow = []
+# Crates explicitly denied (empty = nothing banned yet)
+deny = []
+# Crates to skip when checking for duplicates
+skip = []
+skip-tree = []
+
+# -----------------------------------------------------------------------------
+# [sources] — Registry & source restrictions
+# -----------------------------------------------------------------------------
+[sources]
+# Deny crates from unknown registries
+unknown-registry = "deny"
+# Deny crates from unknown git repositories
+unknown-git = "deny"
+
+# Only allow crates from crates.io
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# No git sources allowed by default
+allow-git = []
+
+# Warn if an allowed source is unused
+unused-allowed-source = "warn"

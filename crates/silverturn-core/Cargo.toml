@@ -1,0 +1,51 @@
+[package]
+name = "silverturn-core"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+raw = []
+
+[dependencies]
+tiff = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_System_LibraryLoader",
+] }
+
+[dev-dependencies]
+criterion = { workspace = true }
+silverturn-io = { path = "../silverturn-io" }
+
+[[bench]]
+name = "pipeline_bench"
+harness = false
+
+[[bench]]
+name = "tiff_io_bench"
+harness = false
+
+[[bench]]
+name = "dust_bench"
+harness = false
+
+[[bench]]
+name = "render_bench"
+harness = false
+
+[[example]]
+name = "raw_poc"
+required-features = ["raw"]

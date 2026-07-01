@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/silverturn-core",
+    "crates/silverturn-io",
+    "crates/silverturn-app",
+    "crates/silverturn-vision",
+    "crates/silverturn-dataset",
+    "crates/silverturn-cli",
+    "crates/silverturn-ui",
+    "crates/silverturn-tauri-bridge",
+    "crates/kl-complementary",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSE"
+
+[workspace.dependencies]
+rayon = "1.10"
+tiff = "0.9"
+rsraw-sys = "0.1"
+libraw_rs_vendor = "1.0"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+indicatif = "0.17"
+criterion = { version = "0.5", features = ["html_reports"] }
+image = "0.25"
+eframe = "0.31"
+egui = "0.31"
+rfd = "0.15"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+
+[profile.bench]
+lto = "thin"
+codegen-units = 1

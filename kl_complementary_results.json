@@ -1,0 +1,376 @@
+[
+  {
+    "KLdivergence": 0.00395,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145307",
+    "対象写真": "C:\\Users\\windo\\Downloads\\merichou.png",
+    "正答率": 92.06,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.00441,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145319",
+    "対象写真": "C:\\Users\\windo\\Downloads\\merichou.png",
+    "正答率": 91.97,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.000652,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145337",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn_icon_04.png",
+    "正答率": 85.1,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.000652,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145342",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn_icon_04.png",
+    "正答率": 85.1,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.000652,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145346",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn_icon_04.png",
+    "正答率": 85.1,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.000652,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145352",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn_icon_04.png",
+    "正答率": 85.1,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.000652,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145355",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn_icon_04.png",
+    "正答率": 85.1,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.021807,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145474",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 90.36,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.019832,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145477",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 90.37,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.021807,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145480",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 90.36,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.019832,
+    "version": "1.0",
+    "実行日": "unix_seconds:1781145483",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 90.37,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.001953,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146055",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_64z98o64z98o64z9.png",
+    "正答率": 85.84,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.001953,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146065",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_64z98o64z98o64z9.png",
+    "正答率": 85.84,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.001953,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146072",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_64z98o64z98o64z9.png",
+    "正答率": 85.84,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.001953,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146082",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_64z98o64z98o64z9.png",
+    "正答率": 85.84,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.001953,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146084",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_64z98o64z98o64z9.png",
+    "正答率": 85.84,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.001953,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146235",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_64z98o64z98o64z9.png",
+    "正答率": 85.84,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.001209,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146307",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Timeline 1_01_00_02_12.jpg",
+    "正答率": 95.18,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.001209,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146318",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Timeline 1_01_00_02_12.jpg",
+    "正答率": 95.18,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.004469,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146382",
+    "対象写真": "C:\\Users\\windo\\Downloads\\char_madame.png",
+    "正答率": 85.12,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.004469,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146390",
+    "対象写真": "C:\\Users\\windo\\Downloads\\char_madame.png",
+    "正答率": 85.12,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.004469,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146394",
+    "対象写真": "C:\\Users\\windo\\Downloads\\char_madame.png",
+    "正答率": 85.12,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.004469,
+    "version": "1.1",
+    "実行日": "unix_seconds:1781146406",
+    "対象写真": "C:\\Users\\windo\\Downloads\\char_madame.png",
+    "正答率": 85.12,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.0,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146843",
+    "対象写真": "C:\\Users\\windo\\Downloads\\imageshtml.png",
+    "正答率": 100.0,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 1.109021,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146845",
+    "対象写真": "C:\\Users\\windo\\Downloads\\imageshtml.png",
+    "正答率": 68.1,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.0,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146856",
+    "対象写真": "C:\\Users\\windo\\Downloads\\imageshtml.png",
+    "正答率": 100.0,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 24.910349,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146872",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn_icon.png",
+    "正答率": 55.82,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.301569,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146879",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn_icon.png",
+    "正答率": 73.23,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 3.55135,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146949",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 88.71,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.64613,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146958",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 82.13,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 3.55135,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146962",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 88.71,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.64613,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146970",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 82.13,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 8.1564,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146991",
+    "対象写真": "C:\\Users\\windo\\Downloads\\P1102158_baked.png",
+    "正答率": 90.04,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 2.211903,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781146995",
+    "対象写真": "C:\\Users\\windo\\Downloads\\P1102158_baked.png",
+    "正答率": 75.56,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 2.487133,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147011",
+    "対象写真": "C:\\Users\\windo\\Downloads\\S__12189790.jpg",
+    "正答率": 95.68,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.464565,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147024",
+    "対象写真": "C:\\Users\\windo\\Downloads\\S__12189790.jpg",
+    "正答率": 94.16,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 2.487133,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147029",
+    "対象写真": "C:\\Users\\windo\\Downloads\\S__12189790.jpg",
+    "正答率": 95.68,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.464565,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147031",
+    "対象写真": "C:\\Users\\windo\\Downloads\\S__12189790.jpg",
+    "正答率": 94.16,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 10.304577,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147046",
+    "対象写真": "C:\\Users\\windo\\Downloads\\一人.png",
+    "正答率": 80.08,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 1.558052,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147053",
+    "対象写真": "C:\\Users\\windo\\Downloads\\一人.png",
+    "正答率": 65.51,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 3.526373,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147094",
+    "対象写真": "C:\\Users\\windo\\Downloads\\お詫び申し上げます.jpg",
+    "正答率": 88.57,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 2.106996,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147109",
+    "対象写真": "C:\\Users\\windo\\Downloads\\お詫び申し上げます.jpg",
+    "正答率": 78.16,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 3.55135,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147202",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 88.71,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.64613,
+    "version": "1.2",
+    "実行日": "unix_seconds:1781147210",
+    "対象写真": "C:\\Users\\windo\\Downloads\\Gemini_Generated_Image_o3w69yo3w69yo3w6.png",
+    "正答率": 82.13,
+    "補正方法": "KL補完"
+  },
+  {
+    "KLdivergence": 0.246058,
+    "version": "2.0",
+    "マスク画像": "C:\\Users\\windo\\Downloads\\S__12189789.jpg",
+    "元画像サイズ": "7968x5320",
+    "実行日": "unix_seconds:1781148713",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn-output\\_DSC7145_arw_positive.jpg",
+    "正答率": 96.72,
+    "補正対象pixel数": 34608,
+    "補正方法": "線形補完"
+  },
+  {
+    "KLdivergence": 0.035571,
+    "version": "2.0",
+    "マスク画像": "C:\\Users\\windo\\Downloads\\S__12189789.jpg",
+    "元画像サイズ": "7968x5320",
+    "実行日": "unix_seconds:1781148737",
+    "対象写真": "C:\\Users\\windo\\Downloads\\silverturn-output\\_DSC7145_arw_positive.jpg",
+    "正答率": 94.52,
+    "補正対象pixel数": 34608,
+    "補正方法": "KL補完"
+  }
+]

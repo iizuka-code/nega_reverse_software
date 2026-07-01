@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquid Glass Loading Notification</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* ドロップダウンメニューと同じ落ち着いた背景色 */
+    background-color: #abb4db; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  /* 背景の光（オーブ）: ガラスの透明感を際立たせるための光源 */
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+  }
+  .orb-1 { width: 300px; height: 300px; background: #cccccc; top: 15%; left: 25%; }
+  .orb-2 { width: 250px; height: 250px; background: #969696; bottom: 20%; right: 25%; }
+  .orb-3 { width: 150px; height: 150px; background: #9d9d9d; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.3; }
+
+  /* --- 通知カードのスタイル (Liquid Glass仕様) --- */
+  .notification-box {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    
+    /* フィボナッチ: 上下21px、左右34px */
+    padding: 21px 34px; 
+    border-radius: 55px; /* 全体を美しいカプセル型に */
+    /* フィボナッチ: アイコンとテキストの隙間34px */
+    gap: 34px; 
+    
+    /* 真の透明感を持つLiquid Glassエフェクト */
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(34px) saturate(120%);
+    -webkit-backdrop-filter: blur(34px) saturate(120%);
+    
+    /* 光の屈折とエッジのハイライト（ドロップダウンと同じテイスト） */
+    box-shadow: 
+      inset 0px 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.05),
+      0 12px 32px rgba(0, 0, 0, 0.1); 
+      
+    /* フェードアウト用トランジション */
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .text-content {
+    display: flex;
+    flex-direction: column;
+    /* フィボナッチ: テキスト上下の隙間8px */
+    gap: 8px;
+    /* フィボナッチ: テキストエリア幅233px */
+    min-width: 233px; 
+    transition: opacity 0.3s ease;
+  }
+
+  .notification-title {
+    /* ガラスに映えるように、少しだけ透明度を持たせた白 */
+    color: rgba(255, 255, 255, 0.95); 
+    font-size: 21px; 
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    /* 読ませるための極薄い影 */
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .notification-desc {
+    color: rgba(255, 255, 255, 0.75); 
+    font-size: 13px; 
+    margin: 0;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  .loader-container {
+    position: relative;
+    /* フィボナッチ: ローダー枠55px */
+    width: 55px;
+    height: 55px;
+  }
+
+  /* ガラスの中で動く光の粒（データ液滴） */
+  .ball {
+    position: absolute;
+    /* ただの青ではなく、発光する白い光の粒に変更 */
+    background-color: #ffffff; 
+    border-radius: 50%;
+    z-index: 5;
+    /* 淡いブルーの光彩を放つように設定 */
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 12px rgba(171, 180, 219, 0.8);
+  }
+
+  /* 完了時のチェックマーク */
+  .checkmark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* フィボナッチ: チェックマーク背景34px */
+    width: 34px;
+    height: 34px;
+    /* 白く発光するガラスのような円 */
+    background-color: #ffffff; 
+    border-radius: 50%;
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.4);
+    
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    /* ドロップダウンと同じ「張りのある跳ね返り」の曲線を使用 */
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+  }
+
+  .checkmark::after {
+    content: '';
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    /* フィボナッチ: レ点サイズ 8px × 13px */
+    width: 8px;
+    height: 13px;
+    /* 背景色（#abb4db）に近い色でレ点を描き、くり抜かれたように見せる */
+    border: solid #6c7ab5;
+    border-width: 0 3px 3px 0;
+    border-radius: 1px;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<div class="notification-box" id="notification-box">
+  
+  <div class="loader-container" id="loader-container">
+    <div class="checkmark" id="checkmark"></div>
+  </div>
+
+  <div class="text-content" id="text-content">
+    <div class="notification-title" id="notification-title">
+      ローディング中...
+    </div>
+    <div class="notification-desc" id="notification-desc">
+      データを処理しています。
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // --- 黄金比設定 ---
+  const phi = 1.61803398875;
+
+  // --- サイズ設定 (フィボナッチ数列ベース) ---
+  const outerDiameter = 55; 
+  const innerDiameter = outerDiameter / phi; // 約34
+  const ballDiameter = 8; 
+
+  const ballCount = 55;         
+  const totalLoadTime = 5000;   // 確認用に5秒
+  const intervalTime = 1000;    
+  
+  const minBallTransitionDuration = 500;  
+  const maxBallTransitionDuration = 1500; 
+  const maxBallTransitionDelay = 500;     
+
+  const cx = outerDiameter / 2;
+  const cy = outerDiameter / 2;
+  const rOuter = outerDiameter / 2;
+  const rInner = innerDiameter / 2;
+  const rBall = ballDiameter / 2;
+
+  const loaderContainer = document.getElementById('loader-container');
+  const balls = [];
+
+  function getRandomPosInAnnulus(minR, maxR) {
+    let r = Math.sqrt(Math.random() * (Math.pow(maxR, 2) - Math.pow(minR, 2)) + Math.pow(minR, 2));
+    let theta = Math.random() * 2 * Math.PI;
+    let x = cx + r * Math.cos(theta) - rBall;
+    let y = cy + r * Math.sin(theta) - rBall;
+    return { x, y };
+  }
+
+  function getRandomOuterPos() {
+    const buffer = rBall + 1; 
+    return getRandomPosInAnnulus(rInner + buffer, rOuter - buffer);
+  }
+
+  function getRandomInnerPos() {
+    const buffer = rBall + 1; 
+    return getRandomPosInAnnulus(0, rInner - buffer);
+  }
+
+  // ボールの生成
+  for (let i = 0; i < ballCount; i++) {
+    const ball = document.createElement('div');
+    ball.className = 'ball';
+    ball.style.width = ballDiameter + 'px';
+    ball.style.height = ballDiameter + 'px';
+    
+    const pos = getRandomOuterPos();
+    ball.style.left = pos.x + 'px';
+    ball.style.top = pos.y + 'px';
+
+    const duration = Math.random() * (maxBallTransitionDuration - minBallTransitionDuration) + minBallTransitionDuration;
+    const delay = Math.random() * maxBallTransitionDelay;
+    ball.style.transition = `left ${duration}ms ease-in-out ${delay}ms, top ${duration}ms ease-in-out ${delay}ms`;
+
+    loaderContainer.appendChild(ball);
+    balls.push(ball);
+  }
+
+  let elapsed = 0;
+
+  const timer = setInterval(() => {
+    elapsed += intervalTime;
+    let progressRatio = elapsed / totalLoadTime;
+    
+    if (progressRatio >= 1) {
+      progressRatio = 1;
+      clearInterval(timer);
+    }
+
+    // ローディング中：ランダムに移動
+    balls.forEach(ball => {
+      const duration = Math.random() * (maxBallTransitionDuration - minBallTransitionDuration) + minBallTransitionDuration;
+      const delay = Math.random() * maxBallTransitionDelay;
+      ball.style.transitionDuration = `${duration}ms`;
+      ball.style.transitionDelay = `${delay}ms`;
+      
+      let nextPos = (Math.random() < progressRatio) ? getRandomInnerPos() : getRandomOuterPos();
+      
+      ball.style.left = nextPos.x + 'px';
+      ball.style.top = nextPos.y + 'px';
+    });
+
+    // 完了時処理
+    if (progressRatio === 1) {
+      setTimeout(() => {
+        // 1. 光の粒がフワッと消える
+        balls.forEach(ball => {
+          ball.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+          ball.style.transform = 'scale(0)';
+          ball.style.opacity = '0';
+        });
+
+        // 2. チェックマークが「ぽんっ」と弾けて現れる
+        const checkmark = document.getElementById('checkmark');
+        checkmark.style.transform = 'translate(-50%, -50%) scale(1)';
+        checkmark.style.opacity = '1';
+
+        // 3. テキストの切り替え
+        const textContent = document.getElementById('text-content');
+        const titleEl = document.getElementById('notification-title');
+        const descEl = document.getElementById('notification-desc');
+        
+        textContent.style.opacity = '0'; 
+        setTimeout(() => {
+          titleEl.textContent = '完了';
+          descEl.textContent = '処理が正常に完了しました。';
+          textContent.style.opacity = '1'; 
+        }, 300);
+
+        // 4. 全体がフェードアウトして少し上に浮きながら消える
+        setTimeout(() => {
+          const notificationBox = document.getElementById('notification-box');
+          notificationBox.style.opacity = '0';
+          notificationBox.style.transform = 'translateY(-20px)'; 
+        }, 2000); 
+
+      }, 1500); 
+    }
+
+  }, intervalTime);
+
+</script>
+</body>
+</html>

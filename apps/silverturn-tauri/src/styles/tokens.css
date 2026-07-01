@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+  --st-bg: #0f1115;
+  --st-bg-elevated: #13161b;
+  --st-surface: #181b21;
+  --st-surface-raised: #20242c;
+  --st-surface-soft: #242933;
+  --st-border: rgba(255, 255, 255, 0.1);
+  --st-border-strong: rgba(255, 255, 255, 0.18);
+  --st-text: #f2f4f7;
+  --st-muted: #9ba3af;
+  --st-subtle: #6f7784;
+  --st-accent: #5aa7ff;
+  --st-accent-strong: #2f8cff;
+  --st-danger: #ff6b6b;
+  --st-warning: #ffbd4a;
+  --st-success: #57d68d;
+  --st-radius: 8px;
+  --st-gap: 8px;
+  --st-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  font-family:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+    "Yu Gothic UI", "Noto Sans JP", sans-serif;
+}

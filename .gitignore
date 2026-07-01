@@ -1,0 +1,74 @@
+# Build artifacts
+/target/
+/dist/
+/build/
+*.exe
+*.dll
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rust
+**/*.rs.bk
+Cargo.lock
+
+# Node (if any tooling uses it)
+node_modules/
+apps/silverturn-tauri/dist/
+
+# Python (if any tooling uses it)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data — NEVER commit datasets
+/data/
+/datasets/
+/scans/
+*.tif
+*.tiff
+*.dng
+*.cr2
+*.cr3
+*.nef
+*.arw
+*.orf
+*.raf
+*.rw2
+*.pef
+
+# Exception: test fixtures (tracked explicitly via git add -f)
+# tests/fixtures/*.tiff — small samples only (< 500KB each)
+
+# Benchmark results (large)
+/bench/results/
+/bench/data/
+
+# Logs
+*.log
+/logs/
+
+# Config overrides (user-local)
+config.local.toml
+.claude/settings.local.json
+
+# Temporary
+/tmp/
+*.tmp
+
+# Large experimental/generated repair outputs
+/dust-mask-repair/
+
+# Tauri local build output
+apps/silverturn-tauri/src-tauri/target/
+apps/silverturn-tauri/src-tauri/gen/
+

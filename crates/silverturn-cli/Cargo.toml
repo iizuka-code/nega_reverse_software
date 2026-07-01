@@ -1,0 +1,27 @@
+[package]
+name = "silverturn-cli"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+raw = ["silverturn-app/raw"]
+libraw_vendor = ["raw", "silverturn-app/libraw_vendor"]
+
+[[bin]]
+name = "silverturn"
+path = "src/main.rs"
+
+[dependencies]
+silverturn-app = { path = "../silverturn-app" }
+silverturn-core = { path = "../silverturn-core" }
+silverturn-dataset = { path = "../silverturn-dataset" }
+silverturn-io = { path = "../silverturn-io" }
+clap = { workspace = true }
+indicatif = { workspace = true }
+image = { workspace = true }
+rayon = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde_json = { workspace = true }
+serde = { workspace = true }

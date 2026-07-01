@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Interactive Liquid Slider</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #abb4db; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden; 
+  }
+
+  /* 背景の光（オーブ） */
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+  }
+  .orb-1 { width: 300px; height: 300px; background: #cccccc; top: 15%; left: 25%; }
+  .orb-2 { width: 250px; height: 250px; background: #969696; bottom: 20%; right: 25%; }
+  .orb-3 { width: 150px; height: 150px; background: #9d9d9d; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.3; }
+
+  /* --- スライダー全体を包むガラスの台座 --- */
+  .slider-wrapper {
+    display: flex;
+    align-items: center;
+    /* フィボナッチ: 要素間の隙間 21px */
+    gap: 21px; 
+    
+    padding: 21px 34px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 55px;
+    backdrop-filter: blur(34px) saturate(120%);
+    -webkit-backdrop-filter: blur(34px) saturate(120%);
+    box-shadow: 
+      inset 0px 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.05),
+      0 12px 32px rgba(0, 0, 0, 0.1); 
+    z-index: 10;
+  }
+
+  /* --- 項目名 --- */
+  .slider-label {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-right: 8px; /* 黄金比の調整余白 */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  /* --- ★手入力可能な値の枠 (input) --- */
+  .value-input {
+    appearance: none;
+    -moz-appearance: textfield; /* Firefoxのスピンボタン(上下矢印)を消す */
+    text-align: center;
+    
+    /* フィボナッチ: 55px × 34px (黄金比の横長カプセル) */
+    width: 55px;
+    height: 34px;
+    border-radius: 34px; 
+    
+    /* Liquid Glassの質感をinput要素に適用 */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    font-family: inherit; /* フォントを親に合わせる */
+    
+    box-shadow: 
+      inset 0px 1px 2px rgba(0, 0, 0, 0.1),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.2);
+    outline: none;
+    transition: background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Webkit系（Chrome/Safari）のスピンボタンを消す */
+  .value-input::-webkit-outer-spin-button,
+  .value-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* 入力中（フォーカス時）は少し光る */
+  .value-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+      inset 0px 1px 2px rgba(0, 0, 0, 0.2),
+      0 0 12px rgba(255, 255, 255, 0.2);
+  }
+
+  /* --- スライダーの溝（トラック） --- */
+  .liquid-slider {
+    -webkit-appearance: none;
+    width: 233px; 
+    height: 13px; 
+    border-radius: 21px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    
+    /* Javascriptで制御する液体の満ち具合 */
+    background: linear-gradient(
+      to right, 
+      rgba(255, 255, 255, 0.6) 0%, 
+      rgba(255, 255, 255, 0.6) var(--val), 
+      rgba(255, 255, 255, 0.05) var(--val), 
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    
+    box-shadow: 
+        inset 0px 1px 3px rgba(0, 0, 0, 0.15),
+        inset 0px -1px 1px rgba(255, 255, 255, 0.3);
+    outline: none;
+  }
+
+  /* --- つまみ（フロストガラス風・不透明） --- */
+  .liquid-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 55px; 
+    height: 34px;
+    border-radius: 34px;
+    
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    
+    box-shadow: 
+      inset 0 2px 3px rgba(255, 255, 255, 1),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.05),
+      0 6px 12px rgba(0, 0, 0, 0.2);
+      
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.25, 1.2, 0.4, 1);
+  }
+
+  .liquid-slider:active::-webkit-slider-thumb {
+    transform: scale(0.95);
+    cursor: grabbing;
+  }
+
+  /* Firefox用のつまみ設定 */
+  .liquid-slider::-moz-range-thumb {
+    width: 55px; height: 34px;
+    border-radius: 34px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 1), inset 0 -1px 2px rgba(0, 0, 0, 0.05), 0 6px 12px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.25, 1.2, 0.4, 1);
+  }
+  .liquid-slider:active::-moz-range-thumb { transform: scale(0.95); cursor: grabbing; }
+
+  /* --- 右側：リセットボタン --- */
+  .reset-btn {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    box-shadow: 
+      inset 0px 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.05),
+      0 4px 16px rgba(0, 0, 0, 0.1);
+      
+    transition: transform 0.5s cubic-bezier(0.25, 1.2, 0.4, 1), 
+                background 0.3s ease, 
+                box-shadow 0.3s ease;
+  }
+
+  .reset-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      inset 0px 1px 2px rgba(255, 255, 255, 0.5),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.1),
+      0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .reset-btn:active {
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(0.9);
+    transition: transform 0.1s cubic-bezier(0.2, 0.1, 0.14, 1);
+  }
+
+  .reset-icon {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .reset-btn.animating .reset-icon {
+    transform: rotate(-360deg);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<div class="slider-wrapper">
+  <div class="slider-label">バランス</div>
+
+  <input type="number" class="value-input" id="slider-value" value="0">
+  
+  <input type="range" class="liquid-slider" id="liquid-slider" min="-50" max="50" value="0">
+  
+  <button class="reset-btn" id="reset-btn">
+    <svg class="reset-icon" id="reset-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+      <path d="M3 3v5h5"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const slider = document.getElementById('liquid-slider');
+  const valueInput = document.getElementById('slider-value');
+  const resetBtn = document.getElementById('reset-btn');
+
+  const min = parseFloat(slider.min); // -50
+  const max = parseFloat(slider.max); // 50
+
+  // スライダーと入力欄を同期する関数
+  function updateSliderStyle(val, updateInput = true) {
+    let numVal = parseFloat(val);
+    if (isNaN(numVal)) numVal = 0;
+    
+    // -50 ~ 50 の範囲内に制限
+    if (numVal < min) numVal = min;
+    if (numVal > max) numVal = max;
+    
+    // 入力欄の更新（手入力中はカーソル飛びを防ぐため更新しない場合がある）
+    if (updateInput) {
+      valueInput.value = Math.round(numVal);
+    }
+    slider.value = numVal;
+    
+    // -50〜50の値を、グラデーション用の 0%〜100% の割合に変換する計算
+    const percent = ((numVal - min) / (max - min)) * 100;
+    slider.style.setProperty('--val', percent + '%');
+  }
+
+  // ① スライダーをドラッグして動かした時
+  slider.addEventListener('input', (e) => {
+    updateSliderStyle(e.target.value);
+  });
+
+  // ② 数値を手入力している最中（リアルタイム反映）
+  valueInput.addEventListener('input', (e) => {
+    // 文字が空、または「-」記号だけ入力された瞬間はエラーを防ぐため無視
+    if(e.target.value === '' || e.target.value === '-') return; 
+    
+    let val = parseFloat(e.target.value);
+    if (!isNaN(val)) {
+      // 入力中は、テキストボックスの文字は書き換えずに、スライダーの見た目だけを追従させる
+      let clamped = Math.max(min, Math.min(max, val));
+      slider.value = clamped;
+      const percent = ((clamped - min) / (max - min)) * 100;
+      slider.style.setProperty('--val', percent + '%');
+    }
+  });
+
+  // ③ 手入力を確定（エンターを押す、またはフォーカスが外れた）時
+  valueInput.addEventListener('change', (e) => {
+    updateSliderStyle(e.target.value); // 範囲外の数値を丸めて正しく補正
+  });
+
+  // 初期化
+  updateSliderStyle(slider.value);
+
+  // --- 物理演算ベースのリセットアニメーション（中央の0に戻る） ---
+  resetBtn.addEventListener('click', () => {
+    resetBtn.classList.remove('animating');
+    void resetBtn.offsetWidth; 
+    resetBtn.classList.add('animating');
+
+    const startVal = parseFloat(slider.value);
+    const endVal = 0; // ★ スタート位置（中央）の0に設定
+    const duration = 600; 
+    const startTime = performance.now();
+    
+    const easeOutBack = (t) => {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+    
+    function animate(currentTime) {
+      const elapsed = currentTime - startTime;
+      let progress = elapsed / duration;
+      if (progress > 1) progress = 1;
+      
+      const easeProgress = easeOutBack(progress);
+      const currentVal = startVal + (endVal - startVal) * easeProgress;
+      
+      slider.value = currentVal;
+      updateSliderStyle(currentVal);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        slider.value = endVal;
+        updateSliderStyle(endVal);
+      }
+    }
+    
+    requestAnimationFrame(animate);
+  });
+</script>
+</body>
+</html>

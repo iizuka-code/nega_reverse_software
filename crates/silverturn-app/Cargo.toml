@@ -1,0 +1,16 @@
+[package]
+name = "silverturn-app"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+raw = ["silverturn-io/raw"]
+libraw_vendor = ["raw", "silverturn-io/libraw_vendor"]
+
+[dependencies]
+silverturn-core = { path = "../silverturn-core" }
+silverturn-dataset = { path = "../silverturn-dataset" }
+silverturn-io = { path = "../silverturn-io" }
+serde = { workspace = true }
+serde_json = { workspace = true }

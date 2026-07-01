@@ -1,0 +1,17 @@
+[package]
+name = "silverturn-io"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+raw = ["dep:rsraw-sys"]
+libraw_vendor = ["dep:libraw_rs_vendor"]
+
+[dependencies]
+silverturn-core = { path = "../silverturn-core" }
+tiff = { workspace = true }
+rayon = { workspace = true }
+rsraw-sys = { workspace = true, optional = true }
+libraw_rs_vendor = { workspace = true, optional = true }
+image = { workspace = true }

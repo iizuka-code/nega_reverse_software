@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viscous Liquid Dropdown</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #abb4db; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  /* 背景の光（オーブ） */
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+  }
+  .orb-1 { width: 300px; height: 300px; background: #cccccc; top: 15%; left: 25%; }
+  .orb-2 { width: 250px; height: 250px; background: #969696; bottom: 20%; right: 25%; }
+  .orb-3 { width: 150px; height: 150px; background: #9d9d9d; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.3; }
+
+  .nav-container {
+    display: flex;
+    gap: 11px; 
+    position: relative;
+    z-index: 10;
+  }
+
+  .dropdown-wrapper {
+    position: relative;
+  }
+
+  /* --- ボタン本体 --- */
+  .liquid-btn {
+    position: relative;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.04);
+    /* 重複していたborderを整理し、フチの光はbox-shadowで繊細に表現 */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.85); 
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.01em; 
+    font-size: 13px;
+    padding: 13px 34px;
+    border-radius: 58px; 
+    
+    backdrop-filter: blur(34px) saturate(120%);
+    -webkit-backdrop-filter: blur(34px) saturate(120%);
+    
+    box-shadow: 
+      inset 0px 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.05),
+      0 4px 16px rgba(0, 0, 0, 0.1);
+    
+    /* トランジションを高速化（素早く戻るように） */
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1), 
+                background 0.3s ease, 
+                box-shadow 0.3s ease;
+    z-index: 30;
+  }
+
+  .liquid-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 
+      inset 0px 1px 2px rgba(255, 255, 255, 0.5),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.1),
+      0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  /* クリック時の押し込みを最小限に（小さく・素早いモーション） */
+  .liquid-btn:active {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(0.98); /* 潰れすぎないように張りを保つ */
+    transition: transform 0.05s ease-out;
+  }
+
+  /* メニュー展開時のボタンのほんのりとした明るさ */
+  .dropdown-wrapper.active .liquid-btn {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      inset 0px 1px 2px rgba(255, 255, 255, 0.6),
+      0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* --- ★新規追加：粘度のある液体の糸（Viscous Thread） --- */
+  .viscous-thread {
+    position: absolute;
+    top: calc(100% - 2px); /* ボタンの下にわずかに重ねて切れ目をなくす */
+    left: 50%;
+    transform: translateX(-50%) scaleY(0) scaleX(1.5);
+    transform-origin: top center;
+    width: 73px;
+    height: 17px; /* ボタンとメニューの隙間を結ぶ長さ */
+    
+    /* 液体ガラスの質感を継承 */
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(34px) saturate(120%);
+    -webkit-backdrop-filter: blur(34px) saturate(120%);
+    
+    /* 糸が伸びるような曲面を持たせる */
+    border-radius: 8px;
+    
+    opacity: 0;
+    /* シュッと引き出され、シュッと戻る素早いトランジション */
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.2s ease;
+    z-index: 20;
+  }
+
+  /* メニュー展開時に糸が伸びる */
+  .dropdown-wrapper.active .viscous-thread {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1) scaleX(1);
+  }
+
+  /* --- ドロップダウンメニュー本体 --- */
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px); /* 距離を縮めてコンパクトに */
+    left: 50%;
+    /* 初期状態：上に少しずれ、少し縮んでいる */
+    transform: translateX(-50%) translateY(-10px) scale(0.95);
+    min-width: 140px;
+    
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px; 
+    border-radius: 21px; 
+    
+    backdrop-filter: blur(34px) saturate(120%);
+    -webkit-backdrop-filter: blur(34px) saturate(120%);
+    box-shadow: 
+      inset 0px 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0px -1px 1px rgba(255, 255, 255, 0.05),
+      0 12px 32px rgba(0, 0, 0, 0.15);
+    
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: top center;
+    
+    /* 素早く、大げさにならないスムーズなトランジション */
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1), 
+                opacity 0.25s ease, 
+                visibility 0.3s;
+    z-index: 10;
+  }
+
+  /* メニュー展開時 */
+  .dropdown-wrapper.active .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  /* --- ドロップダウン内の各項目 --- */
+  .dropdown-item {
+    display: block;
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 13px; 
+    letter-spacing: 0.02em;
+    
+    opacity: 0;
+    transform: translateY(-4px); /* 項目の移動もごくわずかに */
+    transition: all 0.2s ease;
+  }
+
+  /* メニュー展開時、少しだけ遅れてフワッと出る */
+  .dropdown-wrapper.active .dropdown-item {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s, background 0.2s, color 0.2s;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transition-delay: 0s; 
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<nav class="nav-container">
+  
+  <div class="dropdown-wrapper">
+    <button class="liquid-btn" onclick="toggleMenu(event, this)">ファイル</button>
+    <div class="viscous-thread"></div>
+    <div class="dropdown-menu">
+      <a href="#" class="dropdown-item">新規作成</a>
+      <a href="#" class="dropdown-item">開く...</a>
+      <a href="#" class="dropdown-item">保存</a>
+      <a href="#" class="dropdown-item">複製</a>
+      <a href="#" class="dropdown-item">閉じる</a>
+    </div>
+  </div>
+
+  <div class="dropdown-wrapper">
+    <button class="liquid-btn" onclick="toggleMenu(event, this)">編集</button>
+    <div class="viscous-thread"></div>
+    <div class="dropdown-menu">
+      <a href="#" class="dropdown-item">取り消す</a>
+      <a href="#" class="dropdown-item">やり直す</a>
+      <a href="#" class="dropdown-item">カット</a>
+      <a href="#" class="dropdown-item">コピー</a>
+      <a href="#" class="dropdown-item">ペースト</a>
+    </div>
+  </div>
+
+  <div class="dropdown-wrapper">
+    <button class="liquid-btn" onclick="toggleMenu(event, this)">表示</button>
+    <div class="viscous-thread"></div>
+    <div class="dropdown-menu">
+      <a href="#" class="dropdown-item">拡大</a>
+      <a href="#" class="dropdown-item">縮小</a>
+      <a href="#" class="dropdown-item">全画面表示</a>
+      <a href="#" class="dropdown-item">サイドバーを隠す</a>
+      <a href="#" class="dropdown-item">ツールバーをカスタマイズ</a>
+    </div>
+  </div>
+
+  <div class="dropdown-wrapper">
+    <button class="liquid-btn" onclick="toggleMenu(event, this)">ヘルプ</button>
+    <div class="viscous-thread"></div>
+    <div class="dropdown-menu">
+      <a href="#" class="dropdown-item">サポートセンター</a>
+      <a href="#" class="dropdown-item">チュートリアル</a>
+      <a href="#" class="dropdown-item">よくある質問</a>
+      <a href="#" class="dropdown-item">フィードバック</a>
+      <a href="#" class="dropdown-item">アップデート</a>
+    </div>
+  </div>
+
+</nav>
+
+<script>
+  function toggleMenu(event, button) {
+    const wrapper = button.parentElement;
+    
+    // 他のメニューを閉じる
+    document.querySelectorAll('.dropdown-wrapper').forEach(w => {
+      if (w !== wrapper) {
+        w.classList.remove('active');
+      }
+    });
+    
+    wrapper.classList.toggle('active');
+    event.stopPropagation();
+  }
+
+  // 外側クリックで閉じる
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.dropdown-wrapper')) {
+      document.querySelectorAll('.dropdown-wrapper').forEach(w => {
+        w.classList.remove('active');
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
